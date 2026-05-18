@@ -6,14 +6,12 @@ import useAuth from './hooks/useAuth'
 import './App.css'
 
 function App() {
-  const isLogin = useAuth()
+  const [isLogin, token] = useAuth()
 
     if (isLogin === null) {
-    return <div>Loading...</div>; // 👈 kritik
+    return <div>Loading...</div>;
   }
-  return (
-      isLogin ? <Protected /> : <Public />
-    )
+  return isLogin ? <Protected token={token} /> : <Public />;
 }
 
 export default App
